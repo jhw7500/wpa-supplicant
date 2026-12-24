@@ -1,5 +1,4 @@
 #!/bin/bash
-BASEDIR="$(cd "$(dirname "$0")" && pwd)"
 TARGET=imx8
 [ "$SDK_LOC" ] || SDK_LOC=/shared/fsl-imx-xwayland/6.6-nanbield
 [ "$SDK_NAME" ] || SDK_NAME=armv8a-poky-linux
@@ -46,14 +45,7 @@ if [ $rc -eq 0 ]; then
     echo ""
     echo "Build successful (${TARGET}):"
     file wpa_supplicant wpa_cli wpa_passphrase 2>/dev/null
-
-    # Copy to wlan-package
-    PKG_BIN="${BASEDIR}/../wlan-package/dist/wlan/opt/wlan/bin"
-    if [ -d "$PKG_BIN" ]; then
-        cp wpa_supplicant "${PKG_BIN}/wpa_supplicant.${TARGET}" || exit 1
-        cp wpa_cli "${PKG_BIN}/wpa_cli.${TARGET}" || exit 1
-        echo "Copied to wlan-package: wpa_supplicant.${TARGET}, wpa_cli.${TARGET}"
-    fi
+    # Not copied to wlan-package: it ships i.MX93 files only.
 fi
 
 exit $rc

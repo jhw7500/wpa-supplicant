@@ -9,8 +9,8 @@ hostap 2.12에 제품 패치를 얹은 저장소. 제품(i.MX93)에는 `wpa_supp
 - `devtool`은 2.10 기반의 옛 브랜치다. 거기서 가져오지 않는다. 특히 `connect_threshold`의 옛 구현과 지금 구현을 섞지 않는다.
 
 ## 빌드
-- `./make_for_imx93.sh`를 쓴다. `make_for_imx8.sh`는 쓰지 않는다. wlan-package가 i.MX8용 파일을 더 이상 싣지 않는데도 그 폴더에 복사한다.
-- **성공하면 옆 폴더 `../wlan-package`의 `wpa_supplicant.imx93`과 `wpa_cli.imx93`을 확인 없이 덮어쓴다.** 빌드 전에 그 폴더의 상태를 보고, 덮어썼으면 사용자에게 알린다. 대상 폴더가 없으면 아무 말 없이 건너뛴다.
+- 제품용은 `./make_for_imx93.sh`로 빌드한다. `make_for_imx8.sh`는 빌드만 하고 wlan-package에 복사하지 않는다. 그 패키지는 i.MX93용 파일만 싣는다.
+- **`make_for_imx93.sh`는 성공하면 옆 폴더 `../wlan-package`의 `wpa_supplicant.imx93`과 `wpa_cli.imx93`을 확인 없이 덮어쓴다.** 빌드 전에 그 폴더의 상태를 보고, 덮어썼으면 사용자에게 알린다. 대상 폴더가 없으면 아무 말 없이 건너뛴다.
 - `defconfig`를 바꾸면 `wpa_supplicant/.config`를 지우고 빌드한다.
 - 종료 코드와 만들어진 파일을 함께 확인한다. 버전 문자열은 `v2.12`뿐이라 어느 커밋으로 빌드했는지 알 수 없다.
 
